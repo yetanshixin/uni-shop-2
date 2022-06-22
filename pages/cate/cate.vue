@@ -1,5 +1,6 @@
 <template>
   <view>
+    <my-search @click="gotoSearch()"></my-search>
     <view class="scroll-view-container">
       <!-- 菜单 -->
       <scroll-view scroll-y="true" :style="{height:wh+'px'}" class="left-scroll-view">
@@ -44,7 +45,7 @@
     },
     onLoad() {
       const sysInfo = uni.getSystemInfoSync()
-      this.wh = sysInfo.windowHeight
+      this.wh = sysInfo.windowHeight - 50 // 搜索框高度
       this.getCateList()
     },
     methods: {
@@ -56,7 +57,7 @@
         if (data.meta.status !== 200) return uni.$showMsg()
         // 成功
         this.cateList = data.message
-        // 给每个品牌添加url属性作为正确的图片地址 已用行内方法替代
+        // 给每个品牌挂载url属性作为正确的图片地址 已用行内方法替代
         // data.message.forEach(item => { // cateList
         //   item.children.forEach(item1 => { // cateLevel2
         //     item1.children && item1.children.forEach(item2 => {
@@ -77,6 +78,12 @@
       gotoGoodsList(item) {
         uni.navigateTo({
           url: '/subpkg/goods_list/goods_list?cid=' + item.cat_id
+        })
+      },
+      // 点击搜索
+      gotoSearch() {
+        uni.navigateTo({
+          url: '/subpkg/search/search'
         })
       }
     }

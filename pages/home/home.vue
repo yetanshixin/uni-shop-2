@@ -1,5 +1,9 @@
 <template>
   <view>
+    <!-- 搜索组件 -->
+    <view class="search-box">
+      <my-search @click="gotoSearch()"></my-search>
+    </view>
     <!-- 轮播图 -->
     <swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
       <swiper-item v-for="item in swiperList" :key="item.goods_id">
@@ -97,12 +101,25 @@
           })
         })
         this.floorList = data.message
+      },
+      // 点击搜索
+      gotoSearch() {
+        uni.navigateTo({
+          url: '/subpkg/search/search'
+        })
       }
     }
   }
 </script>
 
 <style lang="scss">
+  // 搜索
+  .search-box {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
   // 轮播图
   swiper {
     height: 330rpx;

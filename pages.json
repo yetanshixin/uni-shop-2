@@ -34,7 +34,9 @@
     }, {
       "path": "goods_list/goods_list",
       "style": {
-        "enablePullDownRefresh": false
+        "enablePullDownRefresh": true,
+        "onReachBottomDistance": 150,
+        "backgroundColor": "#f8f8f8"
       }
 
     }, {

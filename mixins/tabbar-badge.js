@@ -9,13 +9,23 @@ export default {
     total: {
       handler(newVal) {
         this.setBadge()
-      },
-      immediate: true
+      }
     }
+  },
+  // 页面展示时触发
+  onShow() {
+    this.setBadge()
   },
   methods: {
     // 生成购物车的小圆点
     setBadge() {
+      if (this.total === 0) {
+        // 去除圆点
+        uni.hideTabBarRedDot({
+          index: 2
+        })
+        return
+      }
       uni.setTabBarBadge({
         index: 2,
         text: this.total + '' // 转换字符串

@@ -40,7 +40,23 @@
 </template>
 
 <script>
+  import {
+    mapMutations,
+    mapGetters
+  } from 'vuex'
   export default {
+    computed: {
+      ...mapGetters('m_cart', ['total'])
+    },
+    watch: {
+      total: {
+        handler(newVal) {
+          const findResult = this.options.find(x => x.text === '购物车')
+          if (findResult) findResult.info = newVal
+        },
+        immediate: true
+      }
+    },
     data() {
       return {
         // 商品数据
@@ -52,7 +68,7 @@
         }, {
           icon: 'cart',
           text: '购物车',
-          info: 2
+          info: 0
         }],
         // 右侧按钮组的配置对象
         buttonGroup: [{
@@ -73,6 +89,8 @@
       this.getGoodsDetail(goods_id)
     },
     methods: {
+      // 这样引入可以不用commit
+      ...mapMutations('m_cart', ['addToCart']),
       async getGoodsDetail(goods_id) {
         const {
           data
@@ -95,12 +113,26 @@
           urls: this.goods_info.pics.map(x => x.pics_big) // 全部图片
         })
       },
-      // 点击导航栏
+      // 点击导航栏左侧
       onClick(e) {
         if (e.content.text === '购物车') {
           uni.switchTab({
             url: '/pages/cart/cart'
           })
+        }
+      },
+      // 点击导航栏右侧
+      buttonClick(e) {
+        if (e.content.text === '加入购物车') {
+          const goods = {
+            goods_id: this.goods_info.goods_id,
+            goods_name: this.goods_info.goods_name,
+            goods_price: this.goods_info.goods_price,
+            goods_count: 1,
+            goods_small_logo: this.goods_info.goods_small_logo,
+            goods_state: true
+          }
+          this.addToCart(goods)
         }
       }
     }
